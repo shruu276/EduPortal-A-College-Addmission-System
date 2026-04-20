@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Form - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container flex justify-between items-center" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="nav-brand" style="text-decoration:none;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                EduPortal
+            </a>
+            <div class="text-sm font-medium" style="color:white;">
+                <i class="fa-regular fa-circle-user" style="color: white;"></i> 
+                Student Portal
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content container">
+        
+        <div class="stepper" style="max-width: 800px; margin: 0 auto 2rem auto; display: flex; justify-content: space-between; align-items: center; position: relative;">
+            <div style="position: absolute; top: 15px; left: 0; right: 0; height: 4px; background: #e1e7f0; z-index: 0;"></div>
+            <div style="position: absolute; top: 15px; left: 0; width: 0%; height: 4px; background: var(--primary); z-index: 1;"></div>
+            
+            <div class="step active" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">1</div>
+                <span class="step-label" style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Form</span>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e1e7f0; color: #666; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">2</div>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e1e7f0; color: #666; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">3</div>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e1e7f0; color: #666; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">4</div>
+            </div>
+        </div>
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div style="margin-bottom: var(--space-4);">
+                <h2><i class="fa-solid fa-file-signature" style="color: var(--primary); margin-right: 8px;"></i> Student Admission Form</h2>
+                <p class="text-muted text-sm">Please fill out all the required information accurately.</p>
+            </div>
+
+            <div id="errorBox" style="display:none; color: #dc3545; padding: 10px; border-radius: 5px; background: #f8d7da; margin-bottom: 1rem; text-align: center;"><i class="fa-solid fa-circle-exclamation"></i> <span></span></div>
+
+            <form id="admissionForm">
+                
+                <h3 style="margin-bottom: var(--space-2); padding-bottom: 8px; border-bottom: 1px solid var(--border);">1. Personal Details</h3>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom: var(--space-4);">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" id="full_name" class="form-control" placeholder="First Middle Last" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth *</label>
+                        <input type="date" id="dob" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" id="email" class="form-control" placeholder="student@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="0000000000" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gender *</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category / Caste *</label>
+                        <select id="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="general">General / Unreserved</option>
+                            <option value="obc">OBC</option>
+                            <option value="sc">SC</option>
+                            <option value="st">ST</option>
+                            <option value="ews">EWS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: var(--space-2); padding-bottom: 8px; border-bottom: 1px solid var(--border);">2. Parent / Guardian Details</h3>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom: var(--space-4);">
+                    <div class="form-group">
+                        <label class="form-label">Father's Name *</label>
+                        <input type="text" id="father_name" class="form-control" placeholder="Father's Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mother's Name *</label>
+                        <input type="text" id="mother_name" class="form-control" placeholder="Mother's Full Name" required>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label class="form-label">Permanent Address *</label>
+                        <textarea id="address" class="form-control" rows="3" placeholder="Enter your full residential address" required></textarea>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: var(--space-2); padding-bottom: 8px; border-bottom: 1px solid var(--border);">3. Academic Details (10+2 / Equivalent)</h3>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom: var(--space-4);">
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label class="form-label">Board / University *</label>
+                        <input type="text" id="board" class="form-control" placeholder="e.g. CBSE, State Board" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Passing Year *</label>
+                        <input type="number" id="passing_year" class="form-control" placeholder="YYYY" min="2010" max="2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Total Percentage / CGPA *</label>
+                        <input type="number" step="0.01" id="percentage" class="form-control" placeholder="e.g. 85.50" required>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mt-4" style="display:flex; justify-content:space-between;">
+                    <a href="index.html" class="btn" style="background:transparent; border:1px solid #ccc; color:var(--text); text-decoration: none;">
+                        <i class="fa-solid fa-arrow-left"></i> Logout
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Save & Continue <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 EduPortal College Admission System. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            
+            const payload = {
+                personal: {
+                    full_name: document.getElementById('full_name').value,
+                    dob: document.getElementById('dob').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    gender: document.getElementById('gender').value,
+                    category: document.getElementById('category').value
+                },
+                parent: {
+                    father_name: document.getElementById('father_name').value,
+                    mother_name: document.getElementById('mother_name').value,
+                    address: document.getElementById('address').value
+                },
+                academic: {
+                    board: document.getElementById('board').value,
+                    passing_year: document.getElementById('passing_year').value,
+                    percentage: document.getElementById('percentage').value
+                }
+            };
+
+            try {
+                const response = await fetch('api/form.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await response.text();
+                const jsonStart = text.indexOf('{');
+                const data = JSON.parse(jsonStart !== -1 ? text.substring(jsonStart) : text);
+                
+                if (data.success) {
+                    window.location.href = 'upload.html';
+                } else {
+                    const errBox = document.getElementById('errorBox');
+                    errBox.style.display = 'block';
+                    errBox.querySelector('span').textContent = data.message || 'Unauthorized.';
+                    btn.innerHTML = 'Save & Continue <i class="fa-solid fa-arrow-right"></i>';
+                }
+            } catch(e) {
+                console.error(e);
+                btn.innerHTML = 'Save & Continue <i class="fa-solid fa-arrow-right"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

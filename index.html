@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admission Portal - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                EduPortal
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content container center-screen">
+        <div class="card" style="max-width: 450px; width: 100%;">
+            <div class="text-center" style="margin-bottom: var(--space-4);">
+                <div style="font-size: 3rem; color: var(--primary); margin-bottom: var(--space-2);">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h2>Student Login</h2>
+                <p class="text-muted text-sm">Enter your Email and Password to continue</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="flex flex-col">
+                <div id="errorBox" style="display:none; color: #dc3545; padding: 10px; border-radius: 5px; background: #f8d7da; margin-bottom: 1rem; text-align: center;"><i class="fa-solid fa-circle-exclamation"></i> <span></span></div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);">
+                            <i class="fa-regular fa-envelope"></i>
+                        </span>
+                        <input type="email" id="email" class="form-control" style="padding-left: 40px;" placeholder="student@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" class="form-control" style="padding-left: 40px;" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center" style="margin-bottom: var(--space-3);">
+                    <label class="flex items-center gap-1 text-sm text-muted" style="cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--primary);"> Remember me
+                    </label>
+                    <a href="#" class="text-sm" style="color: var(--primary); text-decoration: none; font-weight: 500;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    Verify & Login
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                
+                <div class="text-center" style="margin-top: 1rem; font-size: 0.9rem;">
+                    Don't have an account? <a href="register.html" style="color:var(--primary); font-weight:bold;">Register here</a>.<br>
+                    Or <a href="#" id="createDemoUser" style="color:var(--primary); font-weight:bold;">Create Demo User</a> for testing.
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            &copy; 2026 EduPortal College Admission System. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('api/auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', email: email, password: password })
+                });
+                const text = await response.text();
+                const jsonStart = text.indexOf('{');
+                const data = JSON.parse(jsonStart !== -1 ? text.substring(jsonStart) : text);
+                
+                if (data.success) {
+                    window.location.href = 'form.html';
+                } else {
+                    const errBox = document.getElementById('errorBox');
+                    errBox.style.display = 'block';
+                    errBox.querySelector('span').textContent = data.message;
+                    btn.innerHTML = 'Verify & Login <i class="fa-solid fa-arrow-right"></i>';
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = 'Verify & Login <i class="fa-solid fa-arrow-right"></i>';
+            }
+        });
+
+        // Quick demo user script so user doesn't need to dive into PHP to register
+        document.getElementById('createDemoUser').addEventListener('click', async function(e) {
+            e.preventDefault();
+            this.textContent = "Creating...";
+            
+            await fetch('api/auth.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'create_demo' })
+            });
+
+            document.getElementById('email').value = "demo@student.com";
+            document.getElementById('password').value = "demo123";
+            this.textContent = "Demo User Created & Filled!";
+        });
+    </script>
+</body>
+</html>

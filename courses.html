@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Course - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="nav-brand" style="text-decoration:none;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                EduPortal
+            </a>
+            <div class="text-sm font-medium" style="color:white;">
+                <i class="fa-regular fa-circle-user" style="color: white;"></i> 
+                Student Portal
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content container">
+        <div class="stepper" style="max-width: 800px; margin: 0 auto 2rem auto; display: flex; justify-content: space-between; align-items: center; position: relative;">
+            <div style="position: absolute; top: 15px; left: 0; right: 0; height: 4px; background: #e1e7f0; z-index: 0;"></div>
+            <div style="position: absolute; top: 15px; left: 0; width: 66%; height: 4px; background: var(--primary); z-index: 1;"></div>
+            
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;"><i class="fa-solid fa-check"></i></div>
+                <span style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Form</span>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;"><i class="fa-solid fa-check"></i></div>
+                <span class="step-label" style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Docs</span>
+            </div>
+            <div class="step active" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">3</div>
+                <span class="step-label" style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Course</span>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e1e7f0; color: #666; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">4</div>
+            </div>
+        </div>
+
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div style="margin-bottom: var(--space-4); text-align: center;">
+                <h2><i class="fa-solid fa-book-open" style="color: var(--primary); margin-right: 8px;"></i> Select Your Course</h2>
+                <p class="text-muted text-sm">Choose the program you wish to apply for. Seats are limited.</p>
+            </div>
+
+            <div id="errorBox" style="display:none; color: #dc3545; padding: 10px; border-radius: 5px; background: #f8d7da; margin-bottom: 1rem; text-align: center;"><i class="fa-solid fa-circle-exclamation"></i> <span></span></div>
+
+            <form id="courseForm">
+                <style>
+                    input[type="radio"]:checked + .course-card {
+                        border-color: var(--primary) !important;
+                        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15) !important;
+                    }
+                    input[type="radio"]:checked + .course-card .radio-indicator {
+                        border-color: var(--primary) !important;
+                        background: var(--primary) !important;
+                        box-shadow: inset 0 0 0 4px white;
+                    }
+                </style>
+
+                <div id="courseContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;">
+                        <i class="fa-solid fa-spinner fa-spin fa-2x"></i><br>Loading courses...
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <a href="upload.html" class="btn" style="background:transparent; border:1px solid #ccc; color:var(--text); text-decoration: none;">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                        Submit Application <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 EduPortal College Admission System. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('api/courses.php');
+                const data = await response.json();
+                
+                if (data.already_selected) {
+                    window.location.href = 'payment.html';
+                } else if (data.success) {
+                    const container = document.getElementById('courseContainer');
+                    let html = '';
+                    
+                    data.courses.forEach(c => {
+                        const isFull = c.available_seats <= 0;
+                        html += `
+                        <label style="cursor: ${isFull ? 'not-allowed' : 'pointer'}; display: block;">
+                            <input type="radio" name="course_id" value="${c.id}" style="display: none;" ${isFull ? 'disabled' : ''} onchange="document.getElementById('submitBtn').disabled = false">
+                            <div class="card course-card" style="border: 2px solid transparent; transition: all 0.2s; height: 100%; ${isFull ? 'opacity: 0.6;' : ''}">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                    <h3 style="font-size: 1.2rem; color: var(--text); flex: 1;">${c.course_name}</h3>
+                                    <div style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #ccc; display: flex; align-items: center; justify-content: center; flex-shrink: 0;" class="radio-indicator"></div>
+                                </div>
+                                <ul style="list-style: none; padding: 0; margin: 0 0 1rem 0; color: var(--text-muted); font-size: 0.9rem;">
+                                    <li style="margin-bottom: 8px;"><i class="fa-regular fa-clock" style="width: 20px;"></i> ${c.duration}</li>
+                                    <li style="margin-bottom: 8px;"><i class="fa-solid fa-indian-rupee-sign" style="width: 20px;"></i> ₹${parseFloat(c.fees).toLocaleString()} / year</li>
+                                </ul>
+                                <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Seats Available:</span>
+                                    ${!isFull ? `<span style="font-weight: bold; color: ${c.available_seats < 10 ? '#dc3545' : '#28a745'};">${c.available_seats} / ${c.total_seats}</span>` : `<span class="badge" style="background: #dc3545; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">FULL</span>`}
+                                </div>
+                            </div>
+                        </label>`;
+                    });
+                    
+                    container.innerHTML = html;
+                } else {
+                    document.getElementById('courseContainer').innerHTML = `<p style="color:red; text-align:center;">${data.message}</p>`;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        document.getElementById('courseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            
+            const selected = document.querySelector('input[name="course_id"]:checked');
+            if (!selected) return;
+
+            try {
+                const response = await fetch('api/courses.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ course_id: selected.value })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = 'payment.html';
+                } else {
+                    const errBox = document.getElementById('errorBox');
+                    errBox.style.display = 'block';
+                    errBox.querySelector('span').textContent = data.message;
+                    btn.innerHTML = 'Submit Application <i class="fa-solid fa-paper-plane"></i>';
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = 'Submit Application <i class="fa-solid fa-paper-plane"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

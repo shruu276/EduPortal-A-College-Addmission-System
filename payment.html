@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Payment - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="nav-brand" style="text-decoration:none;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                EduPortal
+            </a>
+            <div class="text-sm font-medium" style="color:white;">
+                <i class="fa-regular fa-circle-user" style="color: white;"></i> 
+                Student Portal
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content container">
+        <div class="stepper" style="max-width: 800px; margin: 0 auto 2rem auto; display: flex; justify-content: space-between; align-items: center; position: relative;">
+            <div style="position: absolute; top: 15px; left: 0; right: 0; height: 4px; background: #e1e7f0; z-index: 0;"></div>
+            <div style="position: absolute; top: 15px; left: 0; width: 100%; height: 4px; background: var(--primary); z-index: 1;"></div>
+            
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;"><i class="fa-solid fa-check"></i></div>
+                <span style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Form</span>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;"><i class="fa-solid fa-check"></i></div>
+                <span class="step-label" style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Docs</span>
+            </div>
+            <div class="step" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;"><i class="fa-solid fa-check"></i></div>
+                <span class="step-label" style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--text);">Course</span>
+            </div>
+            <div class="step active" style="z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 4px solid white;">4</div>
+                <span class="step-label" style="font-size: 0.8rem; font-weight: 500; margin-top: 5px; color: var(--primary);">Payment</span>
+            </div>
+        </div>
+
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2><i class="fa-solid fa-credit-card" style="color: var(--primary); margin-right: 8px;"></i> Complete Payment</h2>
+                <p class="text-muted">Pay your admission fees securely. Installments available (Max 4).</p>
+            </div>
+
+            <div id="errorBox" style="display:none; color: #dc3545; padding: 10px; border-radius: 5px; background: #f8d7da; margin-bottom: 1rem; text-align: center;"><i class="fa-solid fa-circle-exclamation"></i> <span></span></div>
+            
+            <div id="successBox" style="display:none; color: #155724; padding: 20px; border-radius: 5px; background: #d4edda; margin-bottom: 1rem; text-align: center;">
+                <i class="fa-solid fa-circle-check fa-3x" style="margin-bottom:10px;"></i>
+                <h3>Fees Fully Paid!</h3>
+                <p>Your admission is confirmed and you have no outstanding dues.</p>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 1rem;">
+                    <a href="receipt.php" target="_blank" class="btn btn-primary"><i class="fa-solid fa-file-invoice"></i> View Final Receipt</a>
+                    <button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Page</button>
+                </div>
+            </div>
+
+            <div id="paymentContainer">
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border: 1px solid #e9ecef;">
+                    <h4 style="margin-bottom: 15px; color: var(--text);">Fee Summary</h4>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span class="text-muted">Course:</span>
+                        <strong id="courseName">Loading...</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span class="text-muted">Admission Status:</span>
+                        <strong id="approvalStatus">Checking...</strong>
+                    </div>
+                    
+                    <hr style="border-top: 1px dashed #ccc; margin: 15px 0;">
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span class="text-muted">Total Course Fee:</span>
+                        <strong id="totalFees">₹0.00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span class="text-muted">Total Amount Paid:</span>
+                        <strong style="color: #28a745;" id="amountPaid">₹0.00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-top: 10px;">
+                        <strong>Balance Remaining:</strong>
+                        <strong style="color: #dc3545;" id="remainingFees">₹0.00</strong>
+                    </div>
+                    
+                    <div id="installmentsHistory" style="display: none; margin-top: 15px; font-size: 0.85rem;">
+                        <div style="font-weight: bold; margin-bottom: 5px; color: var(--primary);">Past Installments (<span id="installmentsCount">0</span>/4):</div>
+                        <ul id="installmentsList" style="list-style: none; padding: 0; margin: 0; color: #666;"></ul>
+                    </div>
+                </div>
+
+                <form id="paymentForm">
+                    <h4 style="margin-bottom: 15px;">Payment Details</h4>
+                    
+                    <div id="paymentAmountTypeBox" style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; gap: 15px; margin-bottom: 10px;" id="paymentTypeToggles">
+                            <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="payment_type" value="full" id="payFullRadio"> Pay Full Remaining Balance
+                            </label>
+                            <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="payment_type" value="custom" id="payCustomRadio" checked> Pay Custom Installment
+                            </label>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label class="form-label">Amount to Pay (₹)</label>
+                            <input type="number" id="paymentAmount" name="amount" class="form-control" required style="font-size: 1.2rem; font-weight: bold; color: var(--primary);">
+                            <div id="projectedRemaining" style="font-size: 0.95rem; font-weight: bold; color: #dc3545; margin-top: 8px; display: none; background: #fff3cd; padding: 5px 10px; border-radius: 5px; border: 1px solid #ffeeba;">Projected Remaining Balance: ₹0</div>
+                            <div id="amountHelp" class="text-sm text-muted mt-1">Minimum deposit: ₹30,000</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 15px;">Payment Method</h4>
+                    <div style="display: grid; gap: 1rem; margin-bottom: 1.5rem;">
+                        <label class="payment-option" style="display: flex; align-items: center; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; background: white; transition: 0.2s;">
+                            <input type="radio" name="payment_mode" value="Card" checked style="margin-right: 15px; width: 20px; height: 20px; accent-color: var(--primary);">
+                            <div style="flex: 1;">
+                                <strong>Credit / Debit Card</strong>
+                                <div style="font-size: 0.8rem; color: #666;">Visa, Mastercard, RuPay</div>
+                            </div>
+                            <i class="fa-solid fa-credit-card fa-xl" style="color: #666;"></i>
+                        </label>
+
+                        <label class="payment-option" style="display: flex; align-items: center; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; background: white; transition: 0.2s;">
+                            <input type="radio" name="payment_mode" value="UPI" style="margin-right: 15px; width: 20px; height: 20px; accent-color: var(--primary);">
+                            <div style="flex: 1;">
+                                <strong>UPI / QR Code</strong>
+                                <div style="font-size: 0.8rem; color: #666;">Google Pay, PhonePe, Paytm</div>
+                            </div>
+                            <i class="fa-solid fa-mobile-screen-button fa-xl" style="color: #666;"></i>
+                        </label>
+
+                        <label class="payment-option" style="display: flex; align-items: center; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; background: white; transition: 0.2s;">
+                            <input type="radio" name="payment_mode" value="Cash" style="margin-right: 15px; width: 20px; height: 20px; accent-color: var(--primary);">
+                            <div style="flex: 1;">
+                                <strong>Cash (At College Counter)</strong>
+                                <div style="font-size: 0.8rem; color: #666;">Pay at administrative office</div>
+                            </div>
+                            <i class="fa-solid fa-money-bill-1-wave fa-xl" style="color: #666;"></i>
+                        </label>
+                    </div>
+
+                    <!-- Payment Details Sections -->
+                    <div id="method-details">
+                        <!-- Card Details -->
+                        <div id="card-details-box" style="padding: 1rem; background: #fff; border: 1px solid #e1e7f0; border-radius: 8px; margin-bottom: 2rem;">
+                            <div class="form-group mb-3" style="margin-bottom: 1rem;">
+                                <label class="form-label text-sm">Card Number</label>
+                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label text-sm">Expiry Date</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label text-sm">CVV</label>
+                                    <input type="password" class="form-control" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UPI Details -->
+                        <div id="upi-details-box" style="display:none; padding: 1.5rem; background: #fff; border: 1px solid #e1e7f0; border-radius: 8px; margin-bottom: 2rem; text-align: center;">
+                            <p style="margin-bottom: 1rem; font-weight: 500;">Scan QR code to pay</p>
+                            <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; display: inline-block;">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=eduportal@bank&pn=EduPortal&mc=1234&tid=admission_dummy&tr=admission_dummy&am=100000&cu=INR&tn=Admission%20Fee" alt="QR Code" style="width: 150px; height: 150px;">
+                            </div>
+                            <p class="text-xs text-muted mt-2">After scanning, click the "Complete Payment" button below.</p>
+                        </div>
+
+                        <!-- Cash Details -->
+                        <div id="cash-details-box" style="display:none; padding: 1rem; background: #fff; border: 1px solid #e1e7f0; border-radius: 8px; margin-bottom: 2rem;">
+                            <div style="display: flex; align-items: flex-start; gap: 10px; color: #856404; background: #fff3cd; padding: 10px; border-radius: 5px;">
+                                <i class="fa-solid fa-circle-info" style="margin-top: 3px;"></i>
+                                <p class="text-sm">Please visit the College Administrative Block within 3 business days to submit your cash payment and get your physical receipt.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="payBtn" class="btn btn-primary btn-block" style="font-size: 1.1rem; padding: 0.8rem;" disabled>
+                        Confirm Payment
+                    </button>
+                    
+                    <div id="receiptLinkBox" style="text-align: center; margin-top: 15px; display: none;">
+                        <a href="receipt.php" target="_blank" class="btn btn-outline"><i class="fa-solid fa-file-invoice"></i> View Current Receipt</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 EduPortal College Admission System. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        let maxInstallments = 4;
+        let currentInstallments = 0;
+        let remainingBalance = 0;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('api/payment.php');
+                const text = await response.text();
+                const jsonStart = text.indexOf('{');
+                const data = JSON.parse(jsonStart !== -1 ? text.substring(jsonStart) : text);
+                
+                if (data.already_paid) {
+                    document.getElementById('paymentContainer').style.display = 'none';
+                    document.getElementById('successBox').style.display = 'block';
+                } else if (data.success) {
+                    document.getElementById('courseName').textContent = data.course_name;
+                    document.getElementById('totalFees').textContent = '₹' + parseFloat(data.fees).toLocaleString();
+                    document.getElementById('amountPaid').textContent = '₹' + parseFloat(data.paid).toLocaleString();
+                    
+                    remainingBalance = parseFloat(data.remaining);
+                    document.getElementById('remainingFees').textContent = '₹' + remainingBalance.toLocaleString();
+                    
+                    currentInstallments = parseInt(data.installments_count);
+                    
+                    const amountInput = document.getElementById('paymentAmount');
+                    const helpText = document.getElementById('amountHelp');
+                    const payFullRadio = document.getElementById('payFullRadio');
+                    const payCustomRadio = document.getElementById('payCustomRadio');
+                    const togglesDiv = document.getElementById('paymentTypeToggles');
+                    const projectedRemaining = document.getElementById('projectedRemaining');
+                    
+                    // Live Calculation for projected balance
+                    function updateProjected() {
+                        let val = parseFloat(amountInput.value);
+                        if (isNaN(val)) val = 0;
+                        
+                        let proj = remainingBalance - val;
+                        if (proj < 0) proj = 0;
+                        
+                        projectedRemaining.style.display = 'block';
+                        
+                        let minReq = (currentInstallments === 0) ? Math.min(30000, remainingBalance) : 1;
+                        let payBtn = document.getElementById('payBtn');
+                        
+                        if (val > 0 && val < minReq) {
+                            projectedRemaining.style.background = '#f8d7da';
+                            projectedRemaining.style.border = '1px solid #f5c6cb';
+                            projectedRemaining.style.color = '#721c24';
+                            projectedRemaining.textContent = "⚠️ Payment too low. Minimum required: ₹" + minReq.toLocaleString();
+                            payBtn.disabled = true;
+                        } else if (val > remainingBalance) {
+                            projectedRemaining.style.background = '#f8d7da';
+                            projectedRemaining.style.border = '1px solid #f5c6cb';
+                            projectedRemaining.style.color = '#721c24';
+                            projectedRemaining.textContent = "⚠️ Cannot exceed remaining balance of ₹" + remainingBalance.toLocaleString();
+                            payBtn.disabled = true;
+                        } else if (val === 0) {
+                            projectedRemaining.style.background = '#fff3cd';
+                            projectedRemaining.style.border = '1px solid #ffeeba';
+                            projectedRemaining.style.color = '#856404';
+                            projectedRemaining.textContent = "Please enter an amount.";
+                            payBtn.disabled = true;
+                        } else {
+                            projectedRemaining.style.background = '#d4edda';
+                            projectedRemaining.style.border = '1px solid #c3e6cb';
+                            projectedRemaining.style.color = '#155724';
+                            projectedRemaining.textContent = "✅ Projected Remaining Balance: ₹" + proj.toLocaleString();
+                            payBtn.disabled = false;
+                        }
+                        
+                        // Disable completely if not approved yet
+                        const st = data.status;
+                        if (st !== 'Approved' && st !== 'Confirmed') {
+                            payBtn.disabled = true;
+                        }
+                    }
+                    amountInput.addEventListener('input', updateProjected);
+                    payFullRadio.addEventListener('change', updateProjected);
+                    payCustomRadio.addEventListener('change', updateProjected);
+
+                    if (currentInstallments > 0) {
+                        document.getElementById('installmentsHistory').style.display = 'block';
+                        document.getElementById('installmentsCount').textContent = currentInstallments;
+                        document.getElementById('receiptLinkBox').style.display = 'block';
+                        
+                        let ul = document.getElementById('installmentsList');
+                        data.installments.forEach((inst, i) => {
+                            let d = new Date(inst.payment_date).toLocaleDateString();
+                            ul.innerHTML += `<li>Installment ${i+1}: ₹${parseFloat(inst.amount).toLocaleString()} on ${d}</li>`;
+                        });
+
+                        amountInput.max = remainingBalance;
+                        
+                        if (currentInstallments === 3) {
+                            amountInput.value = remainingBalance;
+                            amountInput.min = remainingBalance;
+                            amountInput.readOnly = true;
+                            togglesDiv.style.display = 'none'; // Lock to full amount only
+                            helpText.textContent = "Final installment. You must pay the full remaining balance.";
+                        } else if (currentInstallments >= 4) {
+                            amountInput.disabled = true;
+                            amountInput.readOnly = true;
+                            togglesDiv.style.display = 'none';
+                            helpText.textContent = "Maximum installments reached.";
+                        } else {
+                            // Standard custom installment scenario
+                            document.getElementById('payCustomRadio').checked = true;
+                            amountInput.readOnly = false;
+                            amountInput.value = ''; // Blank by default
+                            amountInput.min = 1;
+                            helpText.textContent = "Pay any amount up to ₹" + remainingBalance.toLocaleString();
+                            
+                            payFullRadio.addEventListener('change', () => {
+                                amountInput.value = remainingBalance;
+                                amountInput.readOnly = true;
+                                helpText.textContent = "Paying the full remaining balance of ₹" + remainingBalance.toLocaleString();
+                                updateProjected();
+                            });
+                            payCustomRadio.addEventListener('change', () => {
+                                amountInput.value = '';
+                                amountInput.readOnly = false;
+                                helpText.textContent = "Pay any amount up to ₹" + remainingBalance.toLocaleString();
+                                updateProjected();
+                            });
+                            updateProjected();
+                        }
+                    } else {
+                        // First payment scenario
+                        document.getElementById('payCustomRadio').checked = true;
+                        amountInput.readOnly = false;
+                        amountInput.max = remainingBalance;
+                        amountInput.min = Math.min(30000, remainingBalance);
+                        amountInput.value = ''; // Leave blank by default
+                        helpText.textContent = "Minimum deposit: ₹" + amountInput.min.toLocaleString();
+                        
+                        payFullRadio.addEventListener('change', () => {
+                            amountInput.value = remainingBalance;
+                            amountInput.readOnly = true;
+                            helpText.textContent = "Paying the full course fee of ₹" + remainingBalance.toLocaleString();
+                            updateProjected();
+                        });
+                        payCustomRadio.addEventListener('change', () => {
+                            amountInput.value = ''; // Reset to blank intentionally
+                            amountInput.readOnly = false;
+                            helpText.textContent = "Pay any amount from ₹" + amountInput.min.toLocaleString() + " up to ₹" + remainingBalance.toLocaleString();
+                            updateProjected();
+                        });
+                        updateProjected(); // Run once initially
+                    }
+                    
+                    const statusEl = document.getElementById('approvalStatus');
+                    statusEl.textContent = data.status;
+                    
+                    if (data.status === 'Approved' || data.status === 'Confirmed') {
+                        if (data.status === 'Confirmed') {
+                            statusEl.style.color = '#198754';
+                        } else {
+                            statusEl.style.color = '#0d6efd';
+                        }
+                        
+                        if (currentInstallments < 4) {
+                            const btn = document.getElementById('payBtn');
+                            // Let the updateProjected() handle whether it's disabled based on input!
+                            btn.innerHTML = `Process Payment Securely <i class="fa-solid fa-lock"></i>`;
+                        }
+                        
+                        updateProjected(); // Force UI to reflect blank inputs immediately
+                    } else {
+                        statusEl.style.color = '#856404';
+                        const btn = document.getElementById('payBtn');
+                        btn.innerHTML = `Waiting for Admin to Approve...`;
+                        btn.disabled = true;
+                        amountInput.disabled = true;
+                        amountInput.readOnly = true;
+                    }
+                } else {
+                    document.getElementById('courseName').textContent = "Not Selected";
+                    document.getElementById('errorBox').style.display = 'block';
+                    document.getElementById('errorBox').querySelector('span').textContent = data.message;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+
+            // Toggle payment method boxes
+            const radioButtons = document.querySelectorAll('input[name="payment_mode"]');
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const method = e.target.value;
+                    document.getElementById('card-details-box').style.display = method === 'Card' ? 'block' : 'none';
+                    document.getElementById('upi-details-box').style.display = method === 'UPI' ? 'block' : 'none';
+                    document.getElementById('cash-details-box').style.display = method === 'Cash' ? 'block' : 'none';
+                });
+            });
+        });
+
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('payBtn');
+            const originalBtn = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            
+            const selectedPayment = document.querySelector('input[name="payment_mode"]:checked').value;
+            const amount = document.getElementById('paymentAmount').value;
+
+            try {
+                const response = await fetch('api/payment.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ payment_mode: selectedPayment, amount: amount })
+                });
+                const text = await response.text();
+                const jsonStart = text.indexOf('{');
+                const data = JSON.parse(jsonStart !== -1 ? text.substring(jsonStart) : text);
+                
+                if (data.success) {
+                    window.location.reload(); // Refresh to see updated balances and remaining
+                } else {
+                    const errBox = document.getElementById('errorBox');
+                    errBox.style.display = 'block';
+                    errBox.querySelector('span').textContent = data.message;
+                    btn.innerHTML = originalBtn;
+                    btn.disabled = false;
+                    window.scrollTo(0,0);
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = originalBtn;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

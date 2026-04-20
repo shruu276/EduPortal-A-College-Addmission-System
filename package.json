@@ -1,0 +1,16 @@
+{
+  "name": "college-admission-system",
+  "version": "1.0.0",
+  "description": "College Admission System built with PHP and MySQL",
+  "main": "index.php",
+  "scripts": {
+    "start": "\"C:\\xampp\\php\\php.exe\" -S localhost:8000"
+  },
+  "keywords": [
+    "php",
+    "mysql",
+    "admission-system"
+  ],
+  "author": "",
+  "license": "ISC"
+}
